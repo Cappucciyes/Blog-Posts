@@ -9,6 +9,7 @@ tags:
   - tailscale
   - https
 title: "Setting up my Homelab Part 1: Basic Setup"
+lang: en
 ---
 # Preface
 I got myself a mini PC to set up a homelab where I can test a bunch of new things like Kubernetes and Kafka. I was able to get myself a [NUC 15 Pro](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/) (Intel Core Ultra 7 255H, 64GB of RAM). I wanted my mini PC to have at least 128GB of RAM, but such mini PCs cost about the same as a used car nowadays. It is now end of the year 2026, and I think currently my and I hope to keep upgrading my homelab as I go on (better phrasing needed)

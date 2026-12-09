@@ -10,6 +10,7 @@ tags:
   - debugging
   - open_source_contribution
 title: "Setting up my Homelab Part 2: Tidying Up My Initial Homelab Setup with Simple Hardware Observability"
+lang: en
 ---
 # Preface
 In Part 1, we set up Proxmox and formed a tailnet. This setup does what I need and it works quite well so far. However, this setup doesn't tell us the current state of the machines (or nodes) within the homelab. Proxmox's Summary tab describes the resource usage, but not the physical state of the node. So to get a rough idea of how healthy each node is (currently there's only one, my mini PC), I decided to add a way to see the temperature of the hardware.
