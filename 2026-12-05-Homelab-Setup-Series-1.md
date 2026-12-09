@@ -6,6 +6,8 @@ categories:
 tags:
   - homelab
   - proxmox
+  - tailscale
+  - https
 title: "Setting up my Homelab Part 1: Basic Setup"
 ---
 # Preface

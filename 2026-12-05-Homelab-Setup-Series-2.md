@@ -6,6 +6,9 @@ categories:
 tags:
   - homelab
   - proxmox
+  - monitoring
+  - debugging
+  - open_source_contribution
 title: "Setting up my Homelab Part 2: Tidying Up My Initial Homelab Setup with Simple Hardware Observability"
 ---
 # Preface
