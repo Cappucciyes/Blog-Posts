@@ -58,6 +58,7 @@ In a nutshell, all I had to do was:
 2. Start up Tailscale
 3. Log in (with the same Tailscale account I've been using with other machines in my tailnet)
 4. Repeat for all of the machines I want to add to my tailnet
+
 ## Getting Rid of "Potential Security Risk Ahead"  Warning
 One extra setup I decided to do was making a "safe" HTTPS connection to the web GUI from my laptop. This is an optional step I could've skipped, but getting blocked by my own browser whenever I tried to open the web GUI on my laptop was annoying.
 ![proxmoxWebGUIAcceptRiskContinue](_posts_en/images/proxmoxWebGUIAcceptRiskContinue.webp)
@@ -108,6 +109,7 @@ Then add this line, which runs the script every 12 hours (at 00:00 and 12:00):
 ```
 - `--restart` restarts `pveproxy` every run, so the web GUI may disconnect for a moment twice a day.
 - Note that cron runs the script from root's home folder, so the certificate files end up in `/root` instead of `/path/to/scripts/`.
+
 # Up Next... in Part 2
 My current setup fulfils the requirements and I am quite happy about it. I had to look through a lot of options and do a lot of googling to figure out exactly how I wanted to set this up. This allowed me to look into a variety of different technologies and also gave me a chance to do a quick, light review of networking and virtualization basics. Though the research was hard, the execution up to this point was much easier than I expected. I hope my experience has helped you in one way or another. 
 
