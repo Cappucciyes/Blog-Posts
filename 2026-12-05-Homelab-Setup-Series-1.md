@@ -18,6 +18,7 @@ The purpose of my homelab was something like a sandbox environment that I could 
     3. basically follow ETC principle - EASIER TO CHANGE
 2. Should be able to access this homelab anywhere with my laptop
     1. should be secure. 
+
 ## Tackling Requirement 1: A Bunch of VMs Should Do
 The first thing that came to mind when I wrote down the first requirement was that being able to spin up and take down some VMs would solve this problem. I can use a single instance of VM or cluster of VMs to try out different things without interfering with others, unless I actively try to make one depend on the other. Since this is my first time setting up things like this, I decided to take a look at one of the most popular hypervisor solutions, Proxmox.
 
@@ -57,14 +58,14 @@ In a nutshell, all I had to do was:
 2. Start up Tailscale
 3. Log in (with the same Tailscale account I've been using with other machines in my tailnet)
 4. Repeat for all of the machines I want to add to my tailnet
-## Getting Rid of "Potential Security Risk Ahead" Warning
+## Getting Rid of "Potential Security Risk Ahead"  Warning
 One extra setup I decided to do was making a "safe" HTTPS connection to the web GUI from my laptop. This is an optional step I could've skipped, but getting blocked by my own browser whenever I tried to open the web GUI on my laptop was annoying.
 ![proxmoxWebGUIAcceptRiskContinue](_posts_en/images/proxmoxWebGUIAcceptRiskContinue.webp)
 (image source : https://www.linuxtechi.com/install-proxmox-ve-on-bare-metal/)
 
 Browsers stop you from accessing the web GUI because by default, it uses a self-signed certificate. Normally, blocking me from connecting to such webpages is the right thing to do. However, it annoys me because it seems like the browser is blocking me from doing what I know I want to do. 
 
-The good news is, Tailscale's docs provides [this guide](https://tailscale.com/docs/integrations/proxmox#enable-https-access-to-the-proxmox-web-ui) that explains in detail what you need to do. You can follow this step and easily set up a properly signed certificate on your machine. Following are some trouble shooting I've gone through
+The good news is, Tailscale's docs provide [this guide](https://tailscale.com/docs/integrations/proxmox#enable-https-access-to-the-proxmox-web-ui) that explains in detail what you need to do. You can follow this step and easily set up a properly signed certificate on your machine. Following are some trouble shooting I've gone through
 ### Writing the script
 The script comes straight from [this guide](https://tailscale.com/docs/integrations/proxmox#enable-https-access-to-the-proxmox-web-ui). It asks Tailscale for a certificate for my mini PC's tailnet name, then tells Proxmox to use that certificate for the web GUI. It needs `jq` to read Tailscale's JSON output, so I installed that first.
 
