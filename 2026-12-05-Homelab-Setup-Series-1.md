@@ -1,18 +1,17 @@
 ---
 layout: post
 date: 2026-12-05
-categories:
-  - Homelab
+categories: Setting up My Homelab
 tags:
   - homelab
   - proxmox
   - tailscale
   - https
-title: "Setting up my Homelab Part 1: Basic Setup"
+title: "Setting up My Homelab Part 1: Basic Setup"
 lang: en
 ---
 # Preface
-I got myself a mini PC to set up a homelab where I can test a bunch of new things like Kubernetes and Kafka. I was able to get myself a [NUC 15 Pro](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/) (Intel Core Ultra 7 255H, 64GB of RAM). I wanted my mini PC to have at least 128GB of RAM, but such mini PCs cost about the same as a used car nowadays. It is now end of the year 2026, and I think currently my and I hope to keep upgrading my homelab as I go on (better phrasing needed)
+I wanted a work station to set up a homelab where I can test a bunch of new things like Kubernetes and Kafka. I was able to get myself a [NUC 15 Pro](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/) (Intel Core Ultra 7 255H, 64GB of RAM). I wanted my mini PC to have at least 128GB of RAM, but such mini PCs cost about the same as a used car nowadays. It is now end of the year 2026, and I think currently my and I hope to keep upgrading my homelab as I go on (better phrasing needed)
 # Requirements
 The purpose of my homelab was something like a sandbox environment that I could access anywhere and any time. If I were to break the requirements down it would look something like this:
 1. Should be able to set up a bunch of test environments that I can download, install and/or test things
@@ -45,7 +44,7 @@ And most importantly, Proxmox having a big and active community really helps fro
 ## Tackling Requirement 2: Port Forwarding is Scary
 Sometimes I have to work outside of my house due to lectures and some other activities. But I didn't want that to stop me from accessing my homelab. So I needed a way to be able to access it anywhere.
 
-Port forwarding was the first thing that came into my mind. If you've used Windows' remote access feature, you know that port forwarding was one of the easiest ways to get it up and running. But as I was doing research on port forwarding, there were more posts and resources emphasizing the dangers of port forwarding rather than how to set it up safely. Not only that, to properly and safely do port forwarding setup takes a lot of work (authentication, isolating the homelab from the rest of the LAN, etc.).
+Port forwarding was the first thing that came into my mind. If you've used Windows' remote access feature, you'd know that port forwarding is one of the easiest ways to get it up and running. But as I was doing research on port forwarding, there were more posts and resources emphasizing the dangers of port forwarding rather than how to set it up safely. Not only that, to properly and safely do port forwarding setup takes a lot of work (authentication, isolating the homelab from the rest of the LAN, etc.).
 
 The other option was using Tailscale. Tailscale, as far as I understand, is built on top of the WireGuard protocol. It establishes end-to-end encrypted connections between the machines you want to connect. But only the devices connected to my Tailscale network (a "tailnet") can connect to my homelab. This means either I have to carry around one of the machines that is already in the tailnet or have to add whatever device I am using to my tailnet when I don't have it on me. However, I figured that wouldn't be much of a problem since I would almost always have my laptop on me. So I decided to go with Tailscale.
 # Setting up and Installing Proxmox
@@ -69,7 +68,8 @@ One extra setup I decided to do was making a "safe" HTTPS connection to the web 
 
 Browsers stop you from accessing the web GUI because by default, it uses a self-signed certificate. Normally, blocking me from connecting to such webpages is the right thing to do. However, it annoys me because it seems like the browser is blocking me from doing what I know I want to do. 
 
-The good news is, Tailscale's docs provide [this guide](https://tailscale.com/docs/integrations/proxmox#enable-https-access-to-the-proxmox-web-ui) that explains in detail what you need to do. You can follow this step and easily set up a properly signed certificate on your machine. Following are some trouble shooting I've gone through
+The good news is, Tailscale's docs provide [this guide](https://tailscale.com/docs/integrations/proxmox#enable-https-access-to-the-proxmox-web-ui) that explains in detail what you need to do. You can follow this step and easily set up a properly signed certificate on your machine. Following are my experience going through those steps.
+
 ### Writing the script
 The script comes straight from [this guide](https://tailscale.com/docs/integrations/proxmox#enable-https-access-to-the-proxmox-web-ui). It asks Tailscale for a certificate for my mini PC's tailnet name, then tells Proxmox to use that certificate for the web GUI. It needs `jq` to read Tailscale's JSON output, so I installed that first.
 
@@ -122,4 +122,4 @@ There was one more thing I wanted to add before I called it a day. I wanted to b
 - https://tailscale.com/docs/install/linux
 - https://tailscale.com/docs/integrations/proxmox#enable-https-access-to-the-proxmox-web-ui
 - https://www.youtube.com/watch?v=lFzWDJcRsqo
-- https://www.youtube.com/watch?v=t3Yv4OOYcLs&list=PLT98CRl2KxKHnlbYhtABg6cF50bYa8Ulo&index=8&t=324s
+- https://www.youtube.com/watch?v=1PGRpx7xgmo

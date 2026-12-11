@@ -1,8 +1,6 @@
 ---
 layout: post
 date: 2026-06-14
-categories:
-  - miscellaneous
 lang: en
 ---
 # About this blog

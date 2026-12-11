@@ -1,15 +1,14 @@
 ---
 layout: post
 date: 2026-12-07
-categories:
-  - Homelab
+series: Setting up My Homelab
 tags:
   - homelab
   - proxmox
   - monitoring
   - debugging
   - open_source_contribution
-title: "Setting up my Homelab Part 2: Tidying Up My Initial Homelab Setup with Simple Hardware Observability"
+title: "Setting up My Homelab Part 2: Tidying Up My Initial Homelab Setup with Simple Hardware Observability"
 lang: en
 ---
 # Preface
@@ -127,7 +126,7 @@ Steps 4 and 5 hit the same error as the wizard, and step 6, with `->utf8` added,
 ### Making the bug report
 I reported it on GitHub ([issue #513](https://github.com/Meliox/PVE-mods/issues/513)). In the issue, I also pointed out the PR that likely introduced this bug, [PR #475](https://github.com/Meliox/PVE-mods/pull/475), which replaced `python3 -m json.tool` with Perl's `JSON::PP`.
 
-The maintainer replied within an hour, and the fix I suggested got merged as-is in [PR #514](https://github.com/Meliox/PVE-mods/pull/514). The issue was closed the same day, and the fix was released in [v2.3.1](https://github.com/Meliox/PVE-mods/releases/tag/v2.3.1).
+The maintainer replied within an hour, and the fix I suggested got merged as-is in [PR #514](https://github.com/Meliox/PVE-mods/pull/514). The issue was closed the same day, and the fix was included in [v2.3.1](https://github.com/Meliox/PVE-mods/releases/tag/v2.3.1).
 
  The fix has been released since then, so if you're on pve-mods 2.3.0 and had the same issue, just upgrade it and the problem will go away.
 ## The Final Result 
@@ -141,3 +140,4 @@ I am planning to keep upgrading my homelab as needed. For the next step, I want 
 
 # References
 - https://github.com/Meliox/PVE-mods
+- https://stackoverflow.com/questions/10708297/perl-convert-a-string-to-utf-8-for-json-decode
