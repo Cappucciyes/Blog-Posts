@@ -11,7 +11,7 @@ title: "Setting up My Homelab Part 1: Basic Setup"
 lang: en
 ---
 # Preface
-I wanted a work station to set up a homelab where I can test a bunch of new things like Kubernetes and Kafka. I was able to get myself a [NUC 15 Pro](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/) (Intel Core Ultra 7 255H, 64GB of RAM). I wanted my mini PC to have at least 128GB of RAM, but such mini PCs cost about the same as a used car nowadays. It is now end of the year 2026, and I think currently my and I hope to keep upgrading my homelab as I go on (better phrasing needed)
+I wanted a work station to set up a homelab where I can test a bunch of new things like Kubernetes and Kafka. I was able to get myself a [NUC 15 Pro](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/) (Intel Core Ultra 7 255H, 64GB of RAM). I wanted my mini PC to have at least 128GB of RAM, but such mini PCs cost about the same as a used car nowadays. It is now end of the year 2026, and I think there would be no better time to set this up. This is just a initial setup where the goal is to get it up and running. I hope to keep upgrading my homelab as I go on.
 # Requirements
 The purpose of my homelab was something like a sandbox environment that I could access anywhere and any time. If I were to break the requirements down it would look something like this:
 1. Should be able to set up a bunch of test environments that I can download, install and/or test things
@@ -101,7 +101,7 @@ This time the script wrote the certificate and the key, set them as Proxmox's ce
 
 The certificate expires after a while (Tailscale's certificates come from Let's Encrypt, which last 90 days as of November 2026), so I wanted the script to run on its own. The guide suggests a cron job. First, make the script executable, then open the crontab:
 ```bash
-chmod +x /path/to/script/update_cert.sh
+chmod +x /path/to/scripts/update_cert.sh
 crontab -e
 ```
 If this is your first time using `crontab -e`, it asks you to choose an editor. I recommend Vim.
