@@ -3,7 +3,7 @@ name: Update Blog Submodule
 on:
   push:
     branches: ["master"]
-    paths: ["*.md"]
+    paths: ["*.md", "ko/*.md", "series/**.md"]
 
 jobs:
   update-submodule:

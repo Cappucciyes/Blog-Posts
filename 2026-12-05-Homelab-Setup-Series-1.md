@@ -11,7 +11,7 @@ title: "Setting up My Homelab Part 1: Basic Setup"
 lang: en
 ---
 # Preface
-I wanted a work station to set up a homelab where I can test a bunch of new things like Kubernetes and Kafka. I was able to get myself a [NUC 15 Pro](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/) (Intel Core Ultra 7 255H, 64GB of RAM). I wanted my mini PC to have at least 128GB of RAM, but such mini PCs cost about the same as a used car nowadays. It is now end of the year 2026, and I think there would be no better time to set this up. This is just a initial setup where the goal is to get it up and running. I hope to keep upgrading my homelab as I go on.
+I wanted a workstation to set up a homelab where I can test a bunch of new things like Kubernetes and Kafka. I was able to get myself a [NUC 15 Pro](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/) (Intel Core Ultra 7 255H, 64GB of RAM). I wanted my mini PC to have at least 128GB of RAM, but such mini PCs cost about the same as a used car nowadays. It is now the end of the year 2026, and I thought there would be no better time to set this up. This is just an initial setup where the goal is to get it up and running. I hope to keep upgrading my homelab as I go on.
 # Requirements
 The purpose of my homelab was something like a sandbox environment that I could access anywhere and any time. If I were to break the requirements down it would look something like this:
 1. Should be able to set up a bunch of test environments that I can download, install and/or test things
@@ -24,7 +24,7 @@ The purpose of my homelab was something like a sandbox environment that I could 
 ## Tackling Requirement 1: A Bunch of VMs Should Do
 The first thing that came to mind when I wrote down the first requirement was that being able to spin up and take down some VMs would solve this problem. I can use a single instance of VM or cluster of VMs to try out different things without interfering with others, unless I actively try to make one depend on the other. Since this is my first time setting up things like this, I decided to take a look at one of the most popular hypervisor solutions, Proxmox.
 
-Long story short, I decided to stick with Proxmox for the following reasons. So far, I haven't found any dealbreakers or inconveniences while working with Proxmox. Maybe after some time working with it I will update this post and add some noticeable cons.
+Long story short, I decided to stick with Proxmox for these following reasons. So far, I haven't found any dealbreakers or inconveniences while working with Proxmox. Maybe after some time working with it I will update this post and add some noticeable cons.
 ### The Web GUI 
 ![proxmoxGUI](https://pve.proxmox.com/mediawiki/images/a/a3/Proxmox-VE-Cluster-Summary.png)
 (source : https://pve.proxmox.com/wiki/Main_Page)
