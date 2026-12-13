@@ -1,7 +1,7 @@
 ---
 layout: post
 date: 2026-12-13
-series: Setting up My Homelab
+series: 홈랩 구축기
 tags:
   - homelab
   - proxmox
