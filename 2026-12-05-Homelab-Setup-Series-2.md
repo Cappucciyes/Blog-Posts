@@ -12,17 +12,17 @@ title: "Setting up My Homelab Part 2: Tidying Up My Initial Homelab Setup with S
 lang: en
 ---
 # Preface
-In Part 1, we set up Proxmox and formed a tailnet. This setup does what I need and it works quite well so far. However, this setup doesn't tell us the current state of the machines (or nodes) within the homelab. Proxmox's Summary tab describes the resource usage, but not the physical state of the node. So to get a rough idea of how healthy each node is (currently there's only one, my mini PC), I decided to add a way to see the temperature of the hardware.
+In [Part 1](https://cappucciyes.github.io/blog/Homelab-Setup-Series-1) , we set up Proxmox and formed a tailnet. This setup does what I need and it works quite well so far. However, this setup doesn't tell us the current state of the machines (or nodes) within the homelab. Proxmox's Summary tab describes the resource usage, but not the physical state of the node. So to get a rough idea of how healthy each node is (currently there's only one, my mini PC), I decided to add a way to see the temperature of the hardware.
 # Adding hardware information in Node Summary tab
 The thing that I was most interested in was the temperature of my CPU. With a little bit of googling, I was able to find a cool open source project that monitors the hardware (https://github.com/Meliox/PVE-mods). To be precise, this package is more like a collection of GUI enhancement mods. One of the mods in it adds hardware metrics like the thermal state of the CPU and storage, and fan speed to the `Summary` tab of your node in the GUI. The metrics shown are based on the output of `lm-sensors`, so it turns out if the hardware supports it, we can even see the thermal state of RAM or GPU. Unfortunately, my mini PC didn't have the necessary hardware to retrieve such data. 
 ## Troubleshooting
 Installing and running this wasn't as easy as setting up Tailscale or Proxmox.
 ### Where Did My Temperatures Go??
 Right after I installed the package, I followed the [README](https://github.com/Meliox/PVE-mods#install) and tried turning on the mod that I wanted the most, `node_info`. Even after I followed all of the steps, cleared the browser cache, and did a hard refresh, I was just stuck with this screen.
-![pveModSettingNotWorking](_posts_en/images/pveModSettingNotWorking.png)
+![pveModSettingNotWorking](_posts/images/pveModSettingNotWorking.png)
 ### Looking for some signs
 The first thing I did was look for any error output I might have missed in the terminal, either while installing the package or while running `pve-mods-configure`. When I scrolled back up the `pve-mods-configure` output, I found this:
-![pveModSettingNotWorkingIThinkThisIsWhy](_posts_en/images/pveModSettingNotWorkingIThinkThisIsWhy.png)
+![pveModSettingNotWorkingIThinkThisIsWhy](_posts/images/pveModSettingNotWorkingIThinkThisIsWhy.png)
 
 Here it is as text:
 ```text
@@ -130,7 +130,7 @@ The maintainer replied within an hour, and the fix I suggested got merged as-is 
 
  The fix has been released since then, so if you're on pve-mods 2.3.0 and had the same issue, just upgrade it and the problem will go away.
 ## The Final Result 
-![proxmoxWebGUIAfterMod](_posts_en/images/proxmoxWebGUIAfterMod.png)
+![proxmoxWebGUIAfterMod](_posts/images/proxmoxWebGUIAfterMod.png)
 # An Unexpected but Fun Detour
 Setting up this homelab was like a series of puzzles for me. I knew what I wanted, but figuring out what to use and how I can achieve this was a weirdly googling-intensive job. Sure, I could've asked Claude or other AI to do this for me, but I wanted to take my time and compare the pros and cons by myself and learn something. 
 

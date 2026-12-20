@@ -9,6 +9,8 @@ tags:
   - https
 title: "Setting up My Homelab Part 1: Basic Setup"
 lang: en
+aliases:
+  - Homelab-Setup-Series-1
 ---
 # Preface
 I wanted a workstation to set up a homelab where I can test a bunch of new things like Kubernetes and Kafka. I was able to get myself a [NUC 15 Pro](https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/) (Intel Core Ultra 7 255H, 64GB of RAM). I wanted my mini PC to have at least 128GB of RAM, but such mini PCs cost about the same as a used car nowadays. It is now the end of the year 2026, and I thought there would be no better time to set this up. This is just an initial setup where the goal is to get it up and running. I hope to keep upgrading my homelab as I go on.
@@ -63,7 +65,7 @@ In a nutshell, all I had to do was:
 
 ## Getting Rid of "Potential Security Risk Ahead"  Warning
 One extra setup I decided to do was making a "safe" HTTPS connection to the web GUI from my laptop. This is an optional step I could've skipped, but getting blocked by my own browser whenever I tried to open the web GUI on my laptop was annoying.
-![proxmoxWebGUIAcceptRiskContinue](_posts_en/images/proxmoxWebGUIAcceptRiskContinue.webp)
+![proxmoxWebGUIAcceptRiskContinue](_posts/images/proxmoxWebGUIAcceptRiskContinue.webp)
 (image source : https://www.linuxtechi.com/install-proxmox-ve-on-bare-metal/)
 
 Browsers stop you from accessing the web GUI because by default, it uses a self-signed certificate. Normally, blocking me from connecting to such webpages is the right thing to do. However, it annoys me because it seems like the browser is blocking me from doing what I know I want to do. 
@@ -87,15 +89,15 @@ pvenode cert set "${NAME}.crt" "${NAME}.key" --force --restart
 ```
 
 However, my first attempt to run this script gave me the following error:
-![tailscale_getting_tls_cert_failed](_posts_en/images/tailscale_getting_tls_cert_failed.png)
+![tailscale_getting_tls_cert_failed](_posts/images/tailscale_getting_tls_cert_failed.png)
 As the error says, my Tailscale account wasn't allowed to get TLS certificates yet. HTTPS certificates have to be turned on for the tailnet first:
 1. open https://console.tailscale.com/admin/dns (or admin console -> Network -> DNS)
 2. under "HTTPS Certificates", hit the `Enable HTTPS...` button
 
-![tailscale_enable_https](_posts_en/images/tailscale_enable_https.png)
+![tailscale_enable_https](_posts/images/tailscale_enable_https.png)
 
 After a quick configuration fix, everything worked the way I wanted it to work.
-![tailscale_getting_tls_cert_worked](_posts_en/images/tailscale_getting_tls_cert_worked.png)
+![tailscale_getting_tls_cert_worked](_posts/images/tailscale_getting_tls_cert_worked.png)
 
 This time the script wrote the certificate and the key, set them as Proxmox's certificate, and restarted `pveproxy`. The certificate is for the tailnet name, so the warning only goes away when I open the web GUI with that name (`https://<name>.<your-tailnet>.ts.net:8006`), not with the IP address.
 

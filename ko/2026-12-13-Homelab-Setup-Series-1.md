@@ -63,7 +63,7 @@ Tailscale을 세팅 한 방법을 정리해보자면, 다음과 같습니다:
 
 ## "Potential Security Risk Ahead" 경고 없애기
 건너뛰어도 되는 선택 사항이었지만, 노트북에서 웹 GUI로 "안전한" HTTPS 연결을 만들기로 했습니다. 노트북에서 웹 GUI를 열 때마다 제 브라우저한테 막히는 게 짜증나더라고요.
-![proxmoxWebGUIAcceptRiskContinue](_posts_en/images/proxmoxWebGUIAcceptRiskContinue.webp)
+![proxmoxWebGUIAcceptRiskContinue](_posts/images/proxmoxWebGUIAcceptRiskContinue.webp)
 (이미지 출처 : https://www.linuxtechi.com/install-proxmox-ve-on-bare-metal/)
 
 브라우저가 웹 GUI 접속을 막는 건, 웹 GUI가 기본적으로 자체 서명된 인증서를 쓰기 때문입니다. 원래라면 이런 웹페이지에 접속하지 못하게 막는 게 맞습니다. 하지만 제가 제 홈랩을 접속하려고 한다는 것을 제가 잘 아는데도 브라우저가 그걸 막는 것 같아서 서럽습니다.
@@ -87,15 +87,15 @@ pvenode cert set "${NAME}.crt" "${NAME}.key" --force --restart
 ```
 
 그런데 처음 이 스크립트를 실행했더니 이런 에러가 났습니다:
-![tailscale_getting_tls_cert_failed](_posts_en/images/tailscale_getting_tls_cert_failed.png)
+![tailscale_getting_tls_cert_failed](_posts/images/tailscale_getting_tls_cert_failed.png)
 에러 내용 그대로, 제 Tailscale 계정은 아직 TLS 인증서를 발급받을 수 없는 상태였습니다. 먼저 tailnet에서 HTTPS 인증서를 켜 줘야 합니다:
 1. https://console.tailscale.com/admin/dns 열기 (또는 관리 콘솔 -> Network -> DNS)
 2. "HTTPS Certificates" 아래의 `Enable HTTPS...` 버튼 누르기
 
-![tailscale_enable_https](_posts_en/images/tailscale_enable_https.png)
+![tailscale_enable_https](_posts/images/tailscale_enable_https.png)
 
 설정을 살짝 고치고 나니 모든 게 원하는 대로 동작했습니다.
-![tailscale_getting_tls_cert_worked](_posts_en/images/tailscale_getting_tls_cert_worked.png)
+![tailscale_getting_tls_cert_worked](_posts/images/tailscale_getting_tls_cert_worked.png)
 
 이번에는 스크립트가 인증서와 키 파일을 만들고, 이를 Proxmox 인증서로 설정한 다음 `pveproxy`를 재시작했습니다. 인증서는 tailnet 이름으로 발급되었기 때문에 `https://<name>.<your-tailnet>.ts.net:8006`으로 접속해야 경고 없이 웹 GUI를 접속 할 수 있습니다.
 
