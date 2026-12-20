@@ -66,6 +66,7 @@ merge_sysfs_sensor_output() {
         my $sensors = decode_json(<STDIN>);
 ```
 이 함수가 읽는 데이터가 이미 깨져 있었을 가능성이 아주 높아 보여서, 입력이 어디서 오는지 확인했습니다. 입력은 `sanitize_sensors_output`이라는 다른 함수의 출력인데, 이 함수는 JSON을 디코딩했다가 다시 텍스트로 인코딩합니다. 이 함수의 디코딩 단계는 분명히 성공했습니다. 실패했다면 원래의 올바른 텍스트를 그대로 넘겼을 것이고, 그러면 `merge_sysfs_sensor_output`도 실패하지 않았을 겁니다.
+    
 ### 해결 방법 찾아보기
 그래서 "perl json utf"로 구글링해보았습니다.  똑같은 에러 메시지 `malformed UTF-8 character in JSON string`에 대한 [이 Stack Overflow 답변](https://stackoverflow.com/questions/10708297/perl-convert-a-string-to-utf-8-for-json-decode)을 찾았습니다. 답변에 따르면 `decode_json`은 UTF-8 바이트를 받아야하지만 텍스트에 이미 디코딩된 문자가 들어 있으면 깨집니다. Stack Overflow 답변에서 보여 준 대로, 해결 방법은 `JSON->new->utf8`로 텍스트를 UTF-8로 인코딩하는 것입니다.
 
@@ -134,8 +135,10 @@ GitHub에 버그를 리포트했습니다([이슈 #513](https://github.com/Melio
 메인테이너가 한 시간도 안 돼서 답변을 줬고, 제가 제안한 수정이 [PR #514](https://github.com/Meliox/PVE-mods/pull/514)에서 그대로 머지됐습니다. 이슈는 그날 바로 닫혔고, 수정 사항은 [v2.3.1](https://github.com/Meliox/PVE-mods/releases/tag/v2.3.1)에 포함됐습니다.
 
  이 수정은 이미 릴리스됐으니, pve-mods 2.3.0을 쓰다가 같은 문제를 겪었다면 업그레이드만 하면 해결됩니다.
+ 
 ## 최종 결과
 ![proxmoxWebGUIAfterMod](_posts/images/proxmoxWebGUIAfterMod.png)
+
 # 예상 못 했지만 재미있었던 샛길
 이번 홈랩 세팅하는 경험은 저한테 퍼즐을 연달아 푸는 것 같았습니다. 원하는 건 분명했지만, 뭘 써서 어떻게 해야 할지 알아내는 데 이상할 정도로 구글링이 많이 필요했습니다. 물론 Claude나 다른 AI에게 맡길 수도 있었지만, 시간을 들여서 직접 장단점을 비교해 보는 것을 통해 뭔가를 남는 경험이 되었습니다.
 
