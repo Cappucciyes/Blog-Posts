@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <style>
+    text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; dominant-baseline: middle; text-anchor: middle; }
+    .title { font-size: 18px; font-weight: 600; fill: #1a202c; }
+    .w { font-size: 12px; fill: #ffffff; }
+    .d { font-size: 12px; fill: #1a202c; }
+    .ws { font-size: 11px; fill: #ffffff; }
+    .ds { font-size: 11px; fill: #1a202c; }
+    .tag { font-size: 12px; font-weight: 600; fill: #1a202c; text-anchor: start; }
+    .cap { font-size: 13px; fill: #4a5568; }
+    .dash { fill: none; stroke: #1a202c; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c53030"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="439" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Virtual Machine -->
+  <text class="title" x="165" y="40">Virtual Machine</text>
+  <text class="tag" x="30" y="86">VM</text>
+  <rect x="30" y="114" width="84" height="50" fill="#e53e3e"/>
+  <text class="w" x="72" y="132">Apps</text><text class="w" x="72" y="148">A, B</text>
+  <rect x="123" y="114" width="84" height="50" fill="#9b2c2c"/>
+  <text class="w" x="165" y="132">Apps</text><text class="w" x="165" y="148">A′, B</text>
+  <rect x="216" y="114" width="84" height="50" fill="#2d3748"/>
+  <text class="w" x="258" y="132">App</text><text class="w" x="258" y="148">C</text>
+  <rect x="30" y="169" width="84" height="40" fill="#cbd5e0"/>
+  <rect x="123" y="169" width="84" height="40" fill="#cbd5e0"/>
+  <rect x="216" y="169" width="84" height="40" fill="#cbd5e0"/>
+  <text class="ds" x="72" y="183">Guest OS</text><text class="ds" x="72" y="197">User Space</text>
+  <text class="ds" x="165" y="183">Guest OS</text><text class="ds" x="165" y="197">User Space</text>
+  <text class="ds" x="258" y="183">Guest OS</text><text class="ds" x="258" y="197">User Space</text>
+  <rect x="30" y="214" width="84" height="65" fill="#a0aec0"/>
+  <rect x="123" y="214" width="84" height="65" fill="#a0aec0"/>
+  <rect x="216" y="214" width="84" height="65" fill="#a0aec0"/>
+  <text class="d" x="72" y="239">Guest OS</text><text class="d" x="72" y="255">Kernel</text>
+  <text class="d" x="165" y="239">Guest OS</text><text class="d" x="165" y="255">Kernel</text>
+  <text class="d" x="258" y="239">Guest OS</text><text class="d" x="258" y="255">Kernel</text>
+  <rect class="dash" x="25" y="98" width="94" height="185"/>
+  <rect x="30" y="287" width="270" height="26" fill="#ed8936"/>
+  <text class="w" x="165" y="300">Hypervisor</text>
+  <rect x="30" y="317" width="270" height="33" fill="#718096"/>
+  <text class="w" x="165" y="334">Host OS</text>
+  <rect x="30" y="355" width="270" height="30" fill="#4a5568"/>
+  <text class="w" x="165" y="370">Server</text>
+  <text class="cap" x="165" y="415">every VM runs its own kernel</text>
+
+  <line x1="307" y1="235" x2="337" y2="235" stroke="#c53030" stroke-width="5" marker-end="url(#arrow)"/>
+
+  <!-- Linux Container -->
+  <text class="title" x="480" y="40">Linux Container (LXC)</text>
+  <text class="tag" x="345" y="176">container</text>
+  <rect x="345" y="195" width="49" height="55" fill="#e53e3e"/>
+  <text class="w" x="369.5" y="215">Apps</text><text class="w" x="369.5" y="231">A, B</text>
+  <rect x="400.25" y="195" width="49" height="55" fill="#9b2c2c"/>
+  <text class="w" x="424.75" y="215">App</text><text class="w" x="424.75" y="231">A′</text>
+  <rect x="455.5" y="195" width="49" height="55" fill="#4a5568"/>
+  <text class="w" x="480" y="215">Apps</text><text class="w" x="480" y="231">A′, B</text>
+  <rect x="510.75" y="195" width="49" height="55" fill="#90a4b8"/>
+  <text class="w" x="535.25" y="215">App</text><text class="w" x="535.25" y="231">C</text>
+  <rect x="566" y="195" width="49" height="55" fill="#cbd5e0"/>
+  <text class="d" x="590.5" y="215">App</text><text class="d" x="590.5" y="231">D, E, F</text>
+  <rect x="345" y="255" width="49" height="40" fill="#e2e8f0"/>
+  <rect x="400.25" y="255" width="49" height="40" fill="#e2e8f0"/>
+  <rect x="455.5" y="255" width="49" height="40" fill="#e2e8f0"/>
+  <rect x="510.75" y="255" width="49" height="40" fill="#e2e8f0"/>
+  <rect x="566" y="255" width="49" height="40" fill="#e2e8f0"/>
+  <text class="ds" x="369.5" y="268">User</text><text class="ds" x="369.5" y="282">Space</text>
+  <text class="ds" x="424.75" y="268">User</text><text class="ds" x="424.75" y="282">Space</text>
+  <text class="ds" x="480" y="268">User</text><text class="ds" x="480" y="282">Space</text>
+  <text class="ds" x="535.25" y="268">User</text><text class="ds" x="535.25" y="282">Space</text>
+  <text class="ds" x="590.5" y="268">User</text><text class="ds" x="590.5" y="282">Space</text>
+  <rect class="dash" x="341" y="189" width="57" height="110"/>
+  <rect x="345" y="303" width="270" height="47" fill="#718096"/>
+  <text class="w" x="480" y="318">Linux Host OS</text>
+  <text class="ws" x="480" y="335">(shared kernel)</text>
+  <rect x="345" y="355" width="270" height="30" fill="#4a5568"/>
+  <text class="w" x="480" y="370">Server</text>
+  <text class="cap" x="480" y="415">containers share the host's kernel</text>
+
+  <line x1="622" y1="235" x2="652" y2="235" stroke="#c53030" stroke-width="5" marker-end="url(#arrow)"/>
+
+  <!-- Docker Container -->
+  <text class="title" x="795" y="40">Docker Container</text>
+  <text class="tag" x="660" y="206">containers (same image)</text>
+  <rect x="660" y="225" width="38" height="50" fill="#e53e3e"/>
+  <text class="w" x="679" y="243">App</text><text class="w" x="679" y="259">A</text>
+  <rect x="703" y="225" width="38" height="50" fill="#9b2c2c"/>
+  <text class="w" x="722" y="243">App</text><text class="w" x="722" y="259">A′</text>
+  <rect x="746" y="225" width="38" height="50" fill="#4a5568"/>
+  <text class="w" x="765" y="243">App</text><text class="w" x="765" y="259">B</text>
+  <rect x="789" y="225" width="38" height="50" fill="#90a4b8"/>
+  <text class="w" x="808" y="243">App</text><text class="w" x="808" y="259">B′</text>
+  <rect x="832" y="225" width="38" height="50" fill="#cbd5e0"/>
+  <text class="d" x="851" y="243">App</text><text class="d" x="851" y="259">B″</text>
+  <rect x="660" y="280" width="81" height="32" fill="#e2e8f0"/>
+  <text class="ds" x="700.5" y="296">User Space</text>
+  <rect x="746" y="280" width="124" height="32" fill="#e2e8f0"/>
+  <text class="ds" x="808" y="296">User Space</text>
+  <rect class="dash" x="656" y="219" width="89" height="97"/>
+  <rect x="876" y="225" width="54" height="87" fill="#2496ed"/>
+  <text class="w" x="903" y="261">Docker</text><text class="w" x="903" y="277">Engine</text>
+  <rect x="660" y="317" width="270" height="33" fill="#718096"/>
+  <text class="w" x="795" y="334">Host OS</text>
+  <rect x="660" y="355" width="270" height="30" fill="#4a5568"/>
+  <text class="w" x="795" y="370">Server</text>
+  <text class="cap" x="795" y="415">containers from one image share its layers</text>
+</svg>

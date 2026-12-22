@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+  <style>
+    text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; dominant-baseline: middle; }
+    .title { font-size: 16px; font-weight: 600; fill: #1a202c; }
+    .sub { font-size: 12px; fill: #718096; }
+    .code { font-family: Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; fill: #24292f; }
+    .ln { font-family: Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; fill: #8c959f; text-anchor: end; }
+    .kw { fill: #cf222e; font-weight: 700; }
+    .str { fill: #0a3069; }
+    .layer { font-family: Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; fill: #1a3e6e; }
+    .meta { font-family: Consolas, 'SF Mono', Menlo, monospace; font-size: 12.5px; fill: #4a5568; }
+    .base { font-size: 13px; fill: #1a3e6e; }
+    .new { font-size: 12px; font-weight: 600; fill: #1d6fb8; text-anchor: end; }
+    .zero { font-size: 12px; fill: #718096; text-anchor: end; }
+    .legend { font-size: 12px; fill: #4a5568; }
+    .real { fill: #dbeafe; stroke: #2496ed; stroke-width: 1.5; }
+    .metabox { fill: #f8f9fa; stroke: #a0aec0; stroke-width: 1.5; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c53030"/>
+    </marker>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="959" height="319" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Dockerfile -->
+  <text class="title" x="30" y="30">Dockerfile</text>
+  <rect x="30" y="48" width="420" height="210" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text class="ln" x="56" y="78">1</text>
+  <text class="code" x="68" y="78"><tspan class="kw">FROM</tspan> nginx:alpine</text>
+  <text class="ln" x="56" y="115">2</text>
+  <text class="code" x="68" y="115"><tspan class="kw">COPY</tspan> index.html /usr/share/nginx/html/index.html</text>
+  <text class="ln" x="56" y="155">3</text>
+  <text class="code" x="68" y="155"><tspan class="kw">EXPOSE</tspan> 80</text>
+  <text class="ln" x="56" y="195">4</text>
+  <text class="code" x="68" y="195"><tspan class="kw">ENTRYPOINT</tspan> [<tspan class="str">"nginx"</tspan>]</text>
+  <text class="ln" x="56" y="235">5</text>
+  <text class="code" x="68" y="235"><tspan class="kw">CMD</tspan> [<tspan class="str">"-g"</tspan>, <tspan class="str">"daemon off;"</tspan>]</text>
+
+  <!-- arrows -->
+  <line x1="458" y1="78" x2="532" y2="78" stroke="#c53030" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="458" y1="115" x2="532" y2="115" stroke="#c53030" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="458" y1="155" x2="532" y2="155" stroke="#c53030" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="458" y1="195" x2="532" y2="195" stroke="#c53030" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="458" y1="235" x2="532" y2="235" stroke="#c53030" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Image layers -->
+  <text class="title" x="540" y="30">Image layers</text>
+  <rect class="real" x="548" y="53" width="382" height="34" rx="4"/>
+  <rect class="real" x="544" y="57" width="382" height="34" rx="4"/>
+  <rect class="real" x="540" y="61" width="382" height="34" rx="4"/>
+  <text class="base" x="552" y="78">nginx:alpine's own layers (Alpine + nginx)</text>
+  <text class="new" x="912" y="78">already built</text>
+
+  <rect class="real" x="540" y="101" width="382" height="28" rx="4"/>
+  <text class="layer" x="552" y="115">COPY index.html …</text>
+  <text class="new" x="912" y="115">new layer</text>
+
+  <rect class="metabox" x="540" y="141" width="382" height="28" rx="4"/>
+  <text class="meta" x="552" y="155">EXPOSE 80</text>
+  <text class="zero" x="912" y="155">0 B, metadata only</text>
+
+  <rect class="metabox" x="540" y="181" width="382" height="28" rx="4"/>
+  <text class="meta" x="552" y="195">ENTRYPOINT ["nginx"]</text>
+  <text class="zero" x="912" y="195">0 B, metadata only</text>
+
+  <rect class="metabox" x="540" y="221" width="382" height="28" rx="4"/>
+  <text class="meta" x="552" y="235">CMD ["-g", "daemon off;"]</text>
+  <text class="zero" x="912" y="235">0 B, metadata only</text>
+
+  <!-- legend -->
+  <rect class="real" x="540" y="280" width="24" height="16" rx="3"/>
+  <text class="legend" x="572" y="288">adds files (a real layer)</text>
+  <rect class="metabox" x="740" y="280" width="24" height="16" rx="3"/>
+  <text class="legend" x="772" y="288">only changes metadata</text>
+</svg>

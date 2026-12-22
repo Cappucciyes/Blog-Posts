@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410">
+  <style>
+    text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; dominant-baseline: middle; text-anchor: middle; }
+    .title { font-size: 17px; font-weight: 600; fill: #1a202c; }
+    .box { font-size: 12px; fill: #1a5a8a; }
+    .w { font-size: 13px; fill: #ffffff; }
+    .ws { font-size: 12px; fill: #ffffff; }
+    .shim { font-size: 10px; fill: #0b525b; }
+    .kernel { font-size: 13px; font-weight: 600; fill: #2b6cb0; }
+    .cap { font-size: 13px; fill: #4a5568; }
+    .container { fill: #e8f4fd; stroke: #2496ed; stroke-width: 1.5; }
+    .link { stroke: #a0aec0; stroke-width: 2; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="959" height="409" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <line x1="322.5" y1="20" x2="322.5" y2="390" stroke="#cbd5e0" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="637.5" y1="20" x2="637.5" y2="390" stroke="#cbd5e0" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Early Docker (LXC) -->
+  <text class="title" x="165" y="38">Early Docker (LXC)</text>
+  <rect class="container" x="30" y="60" width="84" height="40" rx="6"/>
+  <rect class="container" x="123" y="60" width="84" height="40" rx="6"/>
+  <rect class="container" x="216" y="60" width="84" height="40" rx="6"/>
+  <text class="box" x="72" y="80">container</text>
+  <text class="box" x="165" y="80">container</text>
+  <text class="box" x="258" y="80">container</text>
+  <line class="link" x1="72" y1="100" x2="72" y2="211"/>
+  <line class="link" x1="165" y1="100" x2="165" y2="211"/>
+  <line class="link" x1="258" y1="100" x2="258" y2="211"/>
+  <rect x="30" y="211" width="270" height="26" rx="4" fill="#2c5282"/>
+  <text class="w" x="165" y="224">liblxc</text>
+  <rect x="30" y="250" width="270" height="95" rx="8" fill="#ffffff" stroke="#90cdf4" stroke-width="2"/>
+  <rect x="45" y="262" width="140" height="28" rx="3" fill="#2d3748"/>
+  <text class="w" x="115" y="276">namespaces</text>
+  <rect x="195" y="262" width="90" height="28" rx="3" fill="#c53030"/>
+  <text class="w" x="240" y="276">cgroups</text>
+  <rect x="45" y="298" width="240" height="26" rx="3" fill="#319795"/>
+  <text class="w" x="165" y="311">SELinux / AppArmor</text>
+  <text class="kernel" x="165" y="336">Linux kernel</text>
+  <text class="cap" x="165" y="372">LXC does the isolation</text>
+
+  <!-- Docker 0.9 - 1.10 -->
+  <text class="title" x="480" y="38">Docker 0.9 – 1.10</text>
+  <rect class="container" x="345" y="60" width="84" height="40" rx="6"/>
+  <rect class="container" x="438" y="60" width="84" height="40" rx="6"/>
+  <rect class="container" x="531" y="60" width="84" height="40" rx="6"/>
+  <text class="box" x="387" y="80">container</text>
+  <text class="box" x="480" y="80">container</text>
+  <text class="box" x="573" y="80">container</text>
+  <line class="link" x1="387" y1="100" x2="387" y2="211"/>
+  <line class="link" x1="480" y1="100" x2="480" y2="211"/>
+  <line class="link" x1="573" y1="100" x2="573" y2="211"/>
+  <rect x="345" y="211" width="270" height="26" rx="4" fill="#2496ed"/>
+  <text class="w" x="480" y="224">Docker Engine (with libcontainer)</text>
+  <rect x="345" y="250" width="270" height="95" rx="8" fill="#ffffff" stroke="#90cdf4" stroke-width="2"/>
+  <rect x="360" y="262" width="140" height="28" rx="3" fill="#2d3748"/>
+  <text class="w" x="430" y="276">namespaces</text>
+  <rect x="510" y="262" width="90" height="28" rx="3" fill="#c53030"/>
+  <text class="w" x="555" y="276">cgroups</text>
+  <rect x="360" y="298" width="240" height="26" rx="3" fill="#319795"/>
+  <text class="w" x="480" y="311">SELinux / AppArmor</text>
+  <text class="kernel" x="480" y="336">Linux kernel</text>
+  <text class="cap" x="480" y="372">one Docker Engine does everything</text>
+
+  <!-- Docker 1.11 and later -->
+  <text class="title" x="795" y="38">Docker 1.11 and later</text>
+  <rect class="container" x="660" y="60" width="84" height="40" rx="6"/>
+  <rect class="container" x="753" y="60" width="84" height="40" rx="6"/>
+  <rect class="container" x="846" y="60" width="84" height="40" rx="6"/>
+  <text class="box" x="702" y="80">container</text>
+  <text class="box" x="795" y="80">container</text>
+  <text class="box" x="888" y="80">container</text>
+  <line class="link" x1="702" y1="100" x2="702" y2="110"/>
+  <line class="link" x1="795" y1="100" x2="795" y2="110"/>
+  <line class="link" x1="888" y1="100" x2="888" y2="110"/>
+  <rect x="660" y="110" width="84" height="24" rx="3" fill="#0b7285"/>
+  <rect x="753" y="110" width="84" height="24" rx="3" fill="#0b7285"/>
+  <rect x="846" y="110" width="84" height="24" rx="3" fill="#0b7285"/>
+  <text class="ws" x="702" y="122">runc</text>
+  <text class="ws" x="795" y="122">runc</text>
+  <text class="ws" x="888" y="122">runc</text>
+  <line class="link" x1="702" y1="134" x2="702" y2="142"/>
+  <line class="link" x1="795" y1="134" x2="795" y2="142"/>
+  <line class="link" x1="888" y1="134" x2="888" y2="142"/>
+  <rect x="660" y="142" width="84" height="24" rx="3" fill="#c3e7ee"/>
+  <rect x="753" y="142" width="84" height="24" rx="3" fill="#c3e7ee"/>
+  <rect x="846" y="142" width="84" height="24" rx="3" fill="#c3e7ee"/>
+  <text class="shim" x="702" y="154">containerd-shim</text>
+  <text class="shim" x="795" y="154">containerd-shim</text>
+  <text class="shim" x="888" y="154">containerd-shim</text>
+  <line class="link" x1="702" y1="166" x2="702" y2="176"/>
+  <line class="link" x1="795" y1="166" x2="795" y2="176"/>
+  <line class="link" x1="888" y1="166" x2="888" y2="176"/>
+  <rect x="660" y="176" width="270" height="25" rx="4" fill="#1d6fb8"/>
+  <text class="w" x="795" y="189">containerd</text>
+  <line class="link" x1="795" y1="201" x2="795" y2="211"/>
+  <rect x="660" y="211" width="270" height="26" rx="4" fill="#2496ed"/>
+  <text class="w" x="795" y="224">Docker Engine (dockerd)</text>
+  <rect x="660" y="250" width="270" height="95" rx="8" fill="#ffffff" stroke="#90cdf4" stroke-width="2"/>
+  <rect x="675" y="262" width="140" height="28" rx="3" fill="#2d3748"/>
+  <text class="w" x="745" y="276">namespaces</text>
+  <rect x="825" y="262" width="90" height="28" rx="3" fill="#c53030"/>
+  <text class="w" x="870" y="276">cgroups</text>
+  <rect x="675" y="298" width="240" height="26" rx="3" fill="#319795"/>
+  <text class="w" x="795" y="311">SELinux / AppArmor</text>
+  <text class="kernel" x="795" y="336">Linux kernel</text>
+  <text class="cap" x="795" y="372">split into parts, runc follows the OCI spec</text>
+</svg>

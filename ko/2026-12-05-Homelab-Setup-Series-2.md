@@ -39,7 +39,7 @@ malformed UTF-8 character in JSON string, at character offset 1369 (before "\x{f
 [warning] No CPU temperature sensors found.
 ```
 
-해당 에러 메세지가 출력되었어도 `pve-mods-configure` 실행은 멈추지 않았습니다. `sensors`(`lm-sensors` 페키지의 명령어. 모든 센서 칩이 감지하는 현제  값들을 출력해줍니다.)를 실행하면 CPU와 NVMe 드라이브 지표가 멀쩡히 나왔으니 아래 "No CPU temperature sensors found"라는 경고 메세지도 어색하다는 것을 알 수 있었습니다.
+해당 에러 메세지가 출력되었어도 `pve-mods-configure`로 실행되는 마법사는 계속 실행되었습니다. `sensors`(`lm-sensors` 페키지의 명령어. 모든 센서 칩이 감지하는 현제  값들을 출력해줍니다.)를 실행하면 CPU와 NVMe 드라이브 지표가 멀쩡히 나왔으니 아래 "No CPU temperature sensors found"라는 경고 메세지도 어색하다는 것을 알 수 있었습니다.
 
 에러를 하나씩 뜯어보니 몇 가지 힌트가 보였습니다:
 - `malformed UTF-8 character in JSON string`: 어떤 JSON 파서가 올바른 UTF-8이 아닌 텍스트를 받았다
