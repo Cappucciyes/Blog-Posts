@@ -9,6 +9,7 @@ tags:
   - debugging
   - open_source_contribution
 title: "Setting up My Homelab Part 2: Tidying Up My Initial Homelab Setup with Simple Hardware Observability"
+description: "pve-mods 2.3.0 shows no CPU temperatures in Proxmox when a Perl encoding bug breaks its sensor JSON. How I traced it, and the fix in 2.3.1."
 lang: en
 ---
 # Preface

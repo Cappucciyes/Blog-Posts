@@ -8,6 +8,7 @@ tags:
   - tailscale
   - https
 title: "홈랩 구축기 1편: 기본 세팅"
+description: "미니 PC에 Proxmox를 설치하고 포트 포워딩 대신 Tailscale로 외부 접속을 구성했습니다. 웹 GUI HTTPS 인증서도 cron으로 자동 갱신합니다."
 lang: ko
 ---
 # 홈랩 구축 시작 계기

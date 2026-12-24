@@ -8,6 +8,7 @@ tags:
   - tailscale
   - https
 title: "Setting up My Homelab Part 1: Basic Setup"
+description: "Setting up Proxmox on a NUC 15 Pro mini PC, with Tailscale for remote access instead of port forwarding and an auto-renewed HTTPS certificate for the web GUI."
 lang: en
 aliases:
   - Homelab-Setup-Series-1

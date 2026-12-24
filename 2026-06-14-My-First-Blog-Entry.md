@@ -2,6 +2,7 @@
 layout: post
 date: 2026-06-14
 lang: en
+description: "Why I started a programming blog: to document what I learn while working on projects, understand the tools I use more deeply, and become a better writer."
 ---
 # About this blog
 I started this blog with two goals in mind: to document and organize what I've learned throughout my programming journey and to improve my writing skills.

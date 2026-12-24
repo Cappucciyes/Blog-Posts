@@ -9,6 +9,7 @@ tags:
   - debugging
   - open_source_contribution
 title: "홈랩 구축기 2편: 간단한 하드웨어 관측성으로 초기 세팅 다듬기"
+description: "pve-mods 2.3.0이 Proxmox에 CPU 온도를 못 띄운 원인은 센서 JSON의 인코딩 버그였습니다. 추적 과정과 2.3.1에 반영된 수정입니다."
 lang: ko
 ---
 # 들어가며

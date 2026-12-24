@@ -6,6 +6,7 @@ tags:
   - Docker
   - container
 title: "Learning Docker 1: What is Docker?"
+description: "Docker basics: how containers differ from VMs, how images, registries and the Docker daemon fit together, and the commands to build, share and run containers."
 lang: en
 ---
 # Preface

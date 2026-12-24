@@ -6,6 +6,7 @@ tags:
   - Docker
   - container
 title: "Docker를 알아보자 1편: Docker란?"
+description: "컨테이너와 VM의 차이, 이미지와 레지스트리, Docker 데몬의 작동 방식을 정리했습니다. 이미지를 빌드하고 공유하고 실행하는 기본 명령어도 담았습니다."
 lang: ko
 ---
 # 들어가며
