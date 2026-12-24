@@ -9,15 +9,15 @@ title: "Learning Docker 1: What is Docker?"
 lang: en
 ---
 # Preface
-Docker is one of many useful technology that I reach out to when I want to start a new project. However, whenever I start a new project with Docker, I end up googling the same things: how containers work, how image tags work, some terminology etc. So I wanted to take some time and jot down some concepts and mental models to remember. 
+Docker is one of many useful tools that I reach out to when I want to start a new project. However, whenever I start a new project with Docker, I end up googling the same things: how containers work, how image tags work, some terminology etc. So I wanted to take some time and jot down some concepts and mental models to remember. 
 
 This post breaks down the core concepts and big picture of Docker and container technologies, based on what I've understood so far.
 
-# What is a Contaistner?
+# What is a Container?
 ## Shipping Containers, but for Software
 ![realContainers](_posts/images/realContainers.png)
 
-The name comes from shipping containers, and the analogy works pretty well. Before standard shipping containers, goods of every shape and size had to be loaded onto ships one by one. Once everything went into a box of a standard size, ships, cranes and trucks didn't need to care about what was inside anymore. They just needed to know how to move the box.
+The name comes from shipping containers, and the analogy works pretty well. Before standard shipping containers, goods of every shape and size had to be loaded onto ships one by one, with careful consideration of how they might affect each other. Once everything went into a box of a standard size, ships, cranes and trucks didn't need to care about what was inside anymore. They just needed to know how to handle and transport the box.
 
 Containers in software do the same thing. The application goes in a box together with everything it needs to run (the runtime, libraries, config files), and any machine that can run containers can run that box the same way.
 
@@ -48,7 +48,7 @@ But "it runs anywhere" isn't completely true either. Since containers share the 
 - CPU architecture: an image built for x86 (amd64) won't run on an ARM machine (arm64) just because Docker is installed. It has to be built for that architecture. The good news is that many images on Docker Hub are multi-architecture, so Docker pulls the right one. Otherwise, it takes emulation or a VM.
 - Operating system: Linux containers need a Linux kernel. Fun fact: on Windows and macOS, Docker Desktop actually runs a small Linux VM under the hood. So on Windows, the containers are running inside a VM anyway.
 
-Note that this is very hardware dependent issue.
+Note that this is an issue that depends on the runtime environment.
 # What is Docker?
 Docker is a platform for packaging, distributing and running applications. Basically, it's one of many implementations of containers, and it's not the one that invented them. The kernel features behind containers had been around for years, and LXC (Linux Containers) was already using them before Docker came along. What Docker did when it came out in 2013 was wrap those features into a workflow that developers actually wanted to use:
 - Dockerfile: describe how to build an image as code
