@@ -20,21 +20,23 @@ ENTRYPOINT ["node", "src/index.js"]
 ```
 
 According to the documentation, this is what `CMD` and `ENTRYPOINT` are supposed to do:
-> ## ENTRYPOINT
+> ENTRYPOINT
 >
 > An `ENTRYPOINT` allows you to configure a container that will run as an executable.
+> 
 > source: [link](https://docs.docker.com/reference/dockerfile/#entrypoint), 2026-12-31
 
-> ## CMD
+> CMD
 >
 > The `CMD` instruction sets the command to be executed when running a container from an image.
+> 
 > source: [link](https://docs.docker.com/reference/dockerfile/#cmd), 2026-12-31
 
 Looking at the examples and the descriptions, both seem to do the same thing: run a command as soon as the container starts, usually the one that starts the application. But the documentation also describes them as two different instructions, so there has to be a difference.
 
 This post is a collection of my understanding of how `CMD` and `ENTRYPOINT` are different, and a mental model of how I think they should be used.
 
-# `CMD`
+# CMD
 `CMD`'s description is very straightforward. The command that should run when the container starts (probably the one that runs the application) goes in `CMD`.
 
 However, `CMD` is only a default. Whatever comes after the image name in `docker run` replaces it. Here is a simple example with the official Ubuntu image (tag: 24.04, [source](https://git.launchpad.net/cloud-images/+oci/ubuntu-base/tree/Dockerfile?h=noble-24.04)). Its Dockerfile ends with `CMD ["/bin/bash"]`:
@@ -114,7 +116,7 @@ docker run --rm amazon/aws-cli --version   # aws --version
 docker run --rm amazon/aws-cli s3 help     # aws s3 help
 ```
 
-## What Happens to the Base Image's `CMD` Instruction?
+## What Happens to the Base Image's CMD Instruction?
 `entrypoint-demo` is built on top of `ubuntu:24.04`, which already has `CMD ["/bin/bash"]`. So why didn't it print `hello from ENTRYPOINT /bin/bash`? Because setting `ENTRYPOINT` resets the `CMD` that came from the base image ([source](https://docs.docker.com/reference/dockerfile/#understand-how-cmd-and-entrypoint-interact)). If the new image still needs a `CMD`, it has to be written again in its own Dockerfile.
 
 However, it doesn't work the other way around. Setting `CMD` doesn't reset the `ENTRYPOINT` from the base image. This is another reason why `CMD` makes more sense for base images. If `ubuntu` ended with `ENTRYPOINT ["/bin/bash"]` instead, an app built on top of it would break:
@@ -206,7 +208,7 @@ The `CMD` and `ENTRYPOINT` lines are all `0B` because they only change settings 
 
 Unlike the `CMD` from the base image, which `ENTRYPOINT` resets, a `CMD` in the same Dockerfile stays.
 
-# Multiple `CMD` and/or `ENTRYPOINT` in the Dockerfile
+# Multiple CMD and/or ENTRYPOINT in the Dockerfile
 What happens if a Dockerfile has more than one of each? For example:
 ```dockerfile
 FROM ubuntu:24.04
@@ -254,7 +256,7 @@ $ docker inspect last-wins-demo
 ```
 One slot for each is enough because a container is built around one main process. If Docker ran every `CMD`, it would have to guess whether to run them one by one or all at once, and what to do when one of them fails.
 
-# Two Ways to Write `CMD` and `ENTRYPOINT`
+# Two Ways to Write CMD and ENTRYPOINT
 The command for `CMD` and `ENTRYPOINT` can be written in either exec form or shell form:
 ```dockerfile
 # exec form (a JSON array)
