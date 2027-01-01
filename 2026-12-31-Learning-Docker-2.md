@@ -55,12 +55,11 @@ docker pull ubuntu:24.04                # download the image
 docker run --rm -it ubuntu:24.04        # runs /bin/bash, which opens a shell
 docker run --rm -it ubuntu:24.04 ls /   # runs ls / instead, then exits
 ```
-The first `docker run` started bash, so I would land in a shell inside the container. `root@70e93d4e232c` is the container's own prompt, and `exit` or Ctrl+D gets out of it:
 
+The first `docker run` started bash, so I would land in a shell inside the container. `root@70e93d4e232c` is the container's own prompt, and `exit` or Ctrl+D gets out of it:
 ![dockerCMDExampleShell](_posts/images/dockerCMDExampleShell.png)
 
 The second one uses the same image, but `ls /` replaced `/bin/bash`, so bash never even started. Inside the container, `ls` simply starts and lists the files, then exits:
-
 ![dockerCMDExampleLs](_posts/images/dockerCMDExampleLs.png)
 
 This makes `CMD` a good fit when people might want to run something else with the image. That's why base images like `ubuntu` use it. They can't know what people will want to run, so they only set a default.
@@ -69,12 +68,12 @@ Other things to note:
 - `--rm`: removes the container when the program inside it finishes. Without it, every `docker run` leaves a stopped container behind, and they pile up in `docker ps -a`.
 - `-it`: `-i` keeps the input open, and `-t` gives the container a terminal, which makes it possible to type into the shell. I expected the container to stay alive without `-it`, just with no way to type anything in. But it stops right away. Without `-i`, Docker gives bash an empty input (`/dev/null`), so bash reaches the end of its input and exits. And once the main process exits, the container stops too.
 
-# `ENTRYPOINT` 
-The description of `ENTRYPOINT` says the container "will run as an executable". This wording confused me at first. Doesn't every container run an executable? It does, but the word that matters is "as":
-- run an executable: a program runs inside the container. This is true for every container.
-- run as an executable: the container itself is used like a program. This is what `ENTRYPOINT` is for.
+# ENTRYPOINT 
+The description of `ENTRYPOINT` says the container "will run as an executable". This confused me at first. I thought every container already worked like a process or an executable, so it sounded as if a container wouldn't run like one without an `ENTRYPOINT`.
 
-The difference is in how Docker treats whatever comes after the image name. With `CMD`, it's a new command that replaces the old one. With `ENTRYPOINT`, it gets added to the end as arguments, just like passing arguments to a program in a terminal.
+But that's not what it means. It's saying that `ENTRYPOINT` is for when you want to use the container itself like an executable, the way you'd use `ls` or `cat`.
+
+The difference from `CMD` is in how Docker treats whatever comes after the image name. With `CMD`, it's a new command that replaces the old one. With `ENTRYPOINT`, it gets added to the end as arguments, just like passing arguments to a program in a terminal.
 
 ```dockerfile
 FROM ubuntu:24.04
@@ -89,14 +88,13 @@ docker run --rm entrypoint-demo bye                 # hello from ENTRYPOINT bye 
 docker run --rm entrypoint-demo ls /                # hello from ENTRYPOINT ls /   (ls never runs)
 docker run --rm --entrypoint ls entrypoint-demo /   # lists /   (replaced with --entrypoint)
 ```
-In the first three, whatever comes after the image name gets added to the end:
 
+In the first three, whatever comes after the image name gets added to the end:
 ![dockerENTRYPOINTDemoArgs](_posts/images/dockerENTRYPOINTDemoArgs.png)
 
 With `CMD`, `ls /` listed the files. Here, `ls` and `/` are just two more words for `echo` to print.
 
 `ENTRYPOINT` can still be replaced, but it has to be done explicitly with `--entrypoint`. This time, `ls` really runs and lists the files (only the first few are shown here):
-
 ![dockerENTRYPOINTDemoOverride](_posts/images/dockerENTRYPOINTDemoOverride.png)
 
 ```text
@@ -117,9 +115,9 @@ docker run --rm amazon/aws-cli s3 help     # aws s3 help
 ```
 
 ## What Happens to the Base Image's CMD Instruction?
-`entrypoint-demo` is built on top of `ubuntu:24.04`, which already has `CMD ["/bin/bash"]`. So why didn't it print `hello from ENTRYPOINT /bin/bash`? Because setting `ENTRYPOINT` resets the `CMD` that came from the base image ([source](https://docs.docker.com/reference/dockerfile/#understand-how-cmd-and-entrypoint-interact)). If the new image still needs a `CMD`, it has to be written again in its own Dockerfile.
+`entrypoint-demo` is built on top of `ubuntu:24.04`, which already has `CMD ["/bin/bash"]`. So why didn't it print `hello from ENTRYPOINT /bin/bash`? Because adding `ENTRYPOINT` in the new image's Dockerfile resets the `CMD` that came from the base image ([source](https://docs.docker.com/reference/dockerfile/#understand-how-cmd-and-entrypoint-interact)). If the new image still needs a `CMD`, it has to be written again there.
 
-However, it doesn't work the other way around. Setting `CMD` doesn't reset the `ENTRYPOINT` from the base image. This is another reason why `CMD` makes more sense for base images. If `ubuntu` ended with `ENTRYPOINT ["/bin/bash"]` instead, an app built on top of it would break:
+However, it doesn't work the other way around. Adding `CMD` in the new image's Dockerfile doesn't reset the `ENTRYPOINT` from the base image. This is another reason why `CMD` makes more sense for base images. If `ubuntu` ended with `ENTRYPOINT ["/bin/bash"]` instead, an app built on top of it would break:
 ```dockerfile
 FROM ubuntu:24.04
 # would run /bin/bash node src/index.js
@@ -145,8 +143,8 @@ docker build -t ping-demo .
 docker run --rm ping-demo            # ping -c 3 localhost
 docker run --rm ping-demo 8.8.8.8    # ping -c 3 8.8.8.8   (only CMD is replaced)
 ```
-Without any arguments, it pings `localhost` from `CMD`:
 
+Without any arguments, it pings `localhost` from `CMD`:
 ![dockerPingDemoDefault](_posts/images/dockerPingDemoDefault.png)
 
 ```text
@@ -161,8 +159,7 @@ PING localhost (::1): 56 data bytes
 round-trip min/avg/max = 0.023/0.031/0.035 ms
 ```
 
-With `8.8.8.8` after the image name, only `CMD` is replaced. It's still `ping -c 3`:
-
+With `8.8.8.8` after the image name, it pings `8.8.8.8` instead of the `localhost` from `CMD`. The `ping -c 3` part stays the same:
 ![dockerPingDemoOverride](_posts/images/dockerPingDemoOverride.png)
 
 ```text
@@ -190,7 +187,6 @@ But isn't an image built line by line, from top to bottom? It is, but not every 
 - Config (settings): `CMD` and `ENTRYPOINT` go here. Each one has its own slot, so it doesn't matter which one gets filled first.
 
 This shows up in `docker history`. It lists every instruction, newest first, even the `CMD` that came from the `alpine` image:
-
 ![dockerPingDemoHistory](_posts/images/dockerPingDemoHistory.png)
 
 Here are just the two relevant columns:
@@ -238,8 +234,7 @@ testing: hello me
 
 Only the last `CMD` and the last `ENTRYPOINT` were used, so only `testing: hello me` got printed. Docker also warned about both of them during the build: "only the last one will be used".
 
-This is because each of them has only one slot in the config, so a new line overwrites the old one. The final values are in the output of `docker inspect`, under `Entrypoint` and `Cmd` (the red box):
-
+This is because each of them has only one slot in the config, so a new line overwrites the old one. The final values are in the output of `docker inspect`, under `Entrypoint` and `Cmd`:
 ![dockerLastWinsDemoInspect](_posts/images/dockerLastWinsDemoInspect.png)
 
 ```text
@@ -301,7 +296,7 @@ This is how I think of them now:
 - `ENTRYPOINT` is for a container that always runs the same program, with `CMD` as its default arguments.
 - I'd stick with the exec form for both.
 
-The part that surprised me was that both are just settings saved in the image. I thought of a Dockerfile as layers stacked from top to bottom, so I expected the order of the two lines to matter. Running small demos and checking them with `docker history` and `docker inspect` cleared that up for me.
+Another thing that I learned from this was that both are just settings saved in the image. I thought of a Dockerfile as layers stacked from top to bottom, so I expected the order of the two lines to matter. Running small demos and checking them with `docker history` and `docker inspect` cleared that up for me.
 
 # References
 - https://docs.docker.com/reference/dockerfile/#cmd

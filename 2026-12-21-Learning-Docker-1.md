@@ -21,7 +21,6 @@ This post breaks down the core concepts and big picture of Docker and container 
 The name comes from shipping containers, and the analogy works pretty well. Before standard shipping containers, goods of every shape and size had to be loaded onto ships one by one, with careful consideration of how they might affect each other. Once everything went into a box of a standard size, ships, cranes and trucks didn't need to care about what was inside anymore. They just needed to know how to handle and transport the box.
 
 Containers in software do the same thing. The application goes in a box together with everything it needs to run (the runtime, libraries, config files), and any machine that can run containers can run that box the same way.
-
 ![dockerSameContainerEverywhere](_posts/images/dockerSameContainerEverywhere.png)
 
 This is how containers fix the classic "but it works on my machine!" problem. Since the container carries its own environment, it doesn't matter which libraries are installed on the production server or on my laptop. The same container runs in development, testing and production.
