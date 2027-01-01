@@ -75,7 +75,7 @@ Docker는 애플리케이션을 패키징하고, 배포하고, 실행하는 플�
 ## Docker의 클라이언트-서버 구조
 ![dockerClientServerArchitecture](_posts/images/dockerClientServerArchitecture.png)
 
-놓치기 쉬운 점이 하나 있습니다. `docker` 명령어를 입력했을 때 실제로 일을 하는 건 `docker` 프로그램이 아닙니다. `docker`는 클라이언트일 뿐입니다. REST API로 Docker 데몬(`dockerd`)에 요청을 보내면, 실제 작업은 데몬이 합니다. 데몬은 이미지를 빌드하고, 로컬 이미지 저장소를 관리하고, 컨테이너를 만들어 실행하고, 레지스트리와 통신합니다. API로 통신하기 때문에 클라이언트와 데몬이 같은 컴퓨터에 있을 필요도 없습니다.
+`docker` 명령어를 입력했을 때 실제로 컨테이너를 실행하는 건 `docker` 프로그램이 아니라는 사실 알고 계셨나요? 터미널에서실행되는 `docker`는 클라이언트일 뿐입니다. REST API로 Docker 데몬(`dockerd`)에 요청을 보내면, 실제 작업은 데몬이 합니다. 데몬은 이미지를 빌드하고, 로컬 이미지 저장소를 관리하고, 컨테이너를 만들어 실행하고, 레지스트리와 통신합니다. API로 통신하기 때문에 클라이언트와 데몬이 같은 컴퓨터에 있을 필요도 없습니다.
 
 Linux에서 `docker` 명령어에 대부분 `sudo`가 필요한 것도 이 때문입니다. 클라이언트는 소켓(/var/run/docker.sock)으로 데몬과 통신합니다. Docker의 [설치 후 설정 가이드](https://docs.docker.com/engine/install/linux-postinstall/)에 따르면 이 소켓의 소유자는 root라서, 다른 사용자는 `docker` 그룹에 속해 있지 않으면 `sudo`를 써야만 접근할 수 있습니다.
 
